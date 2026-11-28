@@ -136,3 +136,13 @@
     pointer-events: none;
     cursor: not-allowed;
 }
+
+/* Set on <body> while an event is dragged (DragController) */
+body.tg-is-dragging {
+    cursor: grabbing;
+}
+
+/* Popover event items that open the event on click */
+.tg-is-clickable {
+    cursor: pointer;
+}

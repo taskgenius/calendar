@@ -573,7 +573,7 @@ export class TimeRenderer<T> {
           this.closePopover();
           onEventClick(event);
         });
-        item.style.cursor = "pointer";
+        item.classList.add("tg-is-clickable");
       }
 
       list.appendChild(item);
@@ -698,7 +698,7 @@ export class TimeRenderer<T> {
     if (timeSlots && timeSlots.length > 0) {
       const height = timeSlots.length * this.theme.cellHeight;
       col.style.setProperty("--tg-column-height", `${height}px`);
-      col.style.height = "var(--tg-column-height)";
+      col.classList.add("tg-has-slot-height");
     }
 
     // Calculate layout for events on this day
