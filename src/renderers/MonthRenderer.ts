@@ -31,14 +31,14 @@ export class MonthRenderer<T> {
     private adapter: DateAdapter<T>,
     // theme parameter kept for API consistency
     // Theme values now applied via CSS variables (--tg-primary-color, etc.)
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for API consistency with other renderers
     _theme: Required<ThemeConfig> & {
       fontSize: Required<NonNullable<ThemeConfig["fontSize"]>>;
     },
     private showEventCounts: boolean = false,
     // dateFormats parameter kept for API consistency with other renderers
     // Currently unused as formats are handled by engines/adapters
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept for API consistency with other renderers
     _dateFormats: Required<DateFormatConfig>,
     private onRenderDateCell?: (
       ctx: import("../types").DateCellContext,
@@ -636,7 +636,7 @@ export class MonthRenderer<T> {
           this.closePopover();
           onEventClick(event);
         });
-        item.style.cursor = "pointer";
+        item.classList.add("tg-is-clickable");
       }
 
       list.appendChild(item);

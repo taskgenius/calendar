@@ -230,7 +230,7 @@ export class DragController<T> {
 
   private startDrag(stateData: DragState<T>): void {
     this.state = stateData;
-    document.body.style.cursor = "grabbing";
+    document.body.classList.add("tg-is-dragging");
 
     // Mark source element
     querySelectorAll(`[data-eid="${stateData.event.id}"]`).forEach((el) => {
@@ -268,7 +268,8 @@ export class DragController<T> {
 
   private removeProxy(): void {
     if (this.proxyElement) {
-      this.proxyElement.style.visibility = "hidden";
+      // Mirrors the `visibility: "visible"` that onMove sets on each move
+      setStyles(this.proxyElement, { visibility: "hidden" });
     }
   }
 
@@ -781,7 +782,7 @@ export class DragController<T> {
     const s = this.state;
 
     // Cleanup
-    document.body.style.cursor = "";
+    document.body.classList.remove("tg-is-dragging");
     this.removeProxy();
 
     querySelectorAll(".tg-ghost-event").forEach((el) => el.remove());

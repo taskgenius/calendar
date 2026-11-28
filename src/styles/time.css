@@ -96,6 +96,11 @@
     );
 }
 
+/* Column height from the configured time slots (TimeRenderer) */
+.tg-day-column.tg-has-slot-height {
+    height: var(--tg-column-height);
+}
+
 /* Range preview for time view */
 .tg-time-range-preview {
     position: absolute;

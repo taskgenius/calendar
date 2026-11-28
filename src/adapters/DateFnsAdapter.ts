@@ -1,9 +1,59 @@
 import type { DateAdapter, TimeUnit } from "../types";
 
-// Type-only imports to avoid bundling date-fns if not used
 type DateFnsDate = Date;
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type DateFns = any;
+
+/**
+ * The date-fns functions this adapter calls, typed structurally so date-fns
+ * stays an optional peer dependency (nothing is imported or bundled).
+ * Pass the date-fns module itself: `new DateFnsAdapter(dateFns)`.
+ */
+export interface DateFnsFunctions {
+  parseISO(dateStr: string): Date;
+  parse(dateStr: string, formatStr: string, referenceDate: Date): Date;
+  format(date: Date, formatStr: string): string;
+
+  getYear(date: Date): number;
+  getMonth(date: Date): number;
+  getDate(date: Date): number;
+  getDay(date: Date): number;
+  getHours(date: Date): number;
+  getMinutes(date: Date): number;
+  setHours(date: Date, hours: number): Date;
+  setMinutes(date: Date, minutes: number): Date;
+
+  addYears(date: Date, amount: number): Date;
+  addMonths(date: Date, amount: number): Date;
+  addWeeks(date: Date, amount: number): Date;
+  addDays(date: Date, amount: number): Date;
+  addHours(date: Date, amount: number): Date;
+  addMinutes(date: Date, amount: number): Date;
+
+  differenceInYears(dateLeft: Date, dateRight: Date): number;
+  differenceInMonths(dateLeft: Date, dateRight: Date): number;
+  differenceInWeeks(dateLeft: Date, dateRight: Date): number;
+  differenceInDays(dateLeft: Date, dateRight: Date): number;
+  differenceInHours(dateLeft: Date, dateRight: Date): number;
+  differenceInMinutes(dateLeft: Date, dateRight: Date): number;
+
+  startOfYear(date: Date): Date;
+  startOfMonth(date: Date): Date;
+  startOfWeek(date: Date): Date;
+  startOfDay(date: Date): Date;
+  startOfHour(date: Date): Date;
+  startOfMinute(date: Date): Date;
+  endOfYear(date: Date): Date;
+  endOfMonth(date: Date): Date;
+  endOfWeek(date: Date): Date;
+  endOfDay(date: Date): Date;
+  endOfHour(date: Date): Date;
+  endOfMinute(date: Date): Date;
+
+  isBefore(date: Date, dateToCompare: Date): boolean;
+  isAfter(date: Date, dateToCompare: Date): boolean;
+  isEqual(dateLeft: Date, dateRight: Date): boolean;
+}
+
+type DateFns = DateFnsFunctions;
 
 /**
  * date-fns adapter implementation
